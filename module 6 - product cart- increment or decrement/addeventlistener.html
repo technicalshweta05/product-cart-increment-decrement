@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Cart using addeventlistener</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #f4f4f4;
+    }
+
+    .cart{
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        width: 300px;
+        text-align: center;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .product-name{
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .price{
+        margin: 10px 0;
+        font-size: 18px;
+        color: green;
+    }
+
+    .quantity{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 15px 0;
+    }
+
+    button{
+        padding: 8px 12px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        background: #007bff;
+        color: white;
+        border-radius: 5px;
+    }
+
+    button:hover{
+        background: #0056b3;
+    }
+
+    .qty{
+        margin: 0 10px;
+        font-size: 18px;
+        width: 30px;
+        text-align: center;
+    }
+
+    .total{
+        font-size: 20px;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="cart">
+    <div class="product-name">Product 1</div>
+    <div class="price">Price: ₹<span id="price">100</span></div>
+
+    <div class="quantity">
+        <button id="decrease">-</button>
+        <span class="qty" id="qty">1</span>
+        <button id="increase">+</button>
+    </div>
+
+    <div class="total">Total: ₹<span id="total">100</span></div>
+</div>
+
+<script>
+    let price = 100;
+    let quantity = 1;
+
+    let increaseBtn = document.getElementById("increase");
+    let decreaseBtn = document.getElementById("decrease");
+    let qtyElement = document.getElementById("qty");
+    let totalElement = document.getElementById("total");
+
+    function updateTotal(){
+        qtyElement.innerText = quantity;
+        totalElement.innerText = price * quantity;
+    }
+
+    increaseBtn.addEventListener("click", function(){
+        quantity++;
+        updateTotal();
+    });
+
+    decreaseBtn.addEventListener("click", function(){
+        if(quantity > 1){
+            quantity--;
+            updateTotal();
+        }
+    });
+</script>
+
+</body>
+</html>
